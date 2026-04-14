@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:final.ViewModels"
+             xmlns:models="clr-namespace:final.Models"
+             x:Class="final.MainPage"
+             x:DataType="viewmodel:StoreViewModel"
+             Title=" Caesar's Thrift Store">
+
+    <Grid RowDefinitions="60,*" RowSpacing="0">
+
+        <!-- TOP BAR: title + cart icon -->
+        <Grid ColumnDefinitions="*,*,60" BackgroundColor="Gold" Padding="20,5,5,5" InputTransparent="False">
+            <Label Text="Shop" VerticalOptions="Center"
+                   FontSize="22" FontAttributes="Bold" TextColor="FloralWhite"/>
+            <SearchBar  x:Name="SearchBar" Grid.Column="1" VerticalOptions="Center"
+                        FontSize="18"  Placeholder="Search" SearchCommand="{Binding SearchCommand}" Text="{Binding Text}"/>
+            
+            
+            <Grid Grid.Column="2" VerticalOptions="Center" HorizontalOptions="Center">
+                <Button Text="🛒" BackgroundColor="Black" TextColor="White" FontSize="22"
+                        Command="{Binding GoToCartCommand}"/>
+                
+                
+                <!-- Cart count badge -->
+                <Label Text="{Binding CartCount}"
+                       BackgroundColor="Red" TextColor="White"
+                       FontSize="10" HorizontalOptions="End" VerticalOptions="Start"
+                       Padding="3" WidthRequest="20" HeightRequest="20"/>
+            </Grid>
+        </Grid>
+
+        
+        
+        <!-- CARD GRID -->
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}"
+                        Margin="20">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="8" VerticalItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ClothingItem">
+                    <Border StrokeShape="RoundRectangle 50" Padding="5" Margin="5">
+
+                        <Grid RowDefinitions="200,Auto,Auto,45">
+
+                            <!-- Item image -->
+                            <Image Grid.Row="0" Source="{Binding ImageURL}"
+                                   Aspect="AspectFit"/>
+
+                            <!-- Item name -->
+                            <Label Grid.Row="1" Text="{Binding Name}"
+                                   FontAttributes="Italic" FontSize="20"
+                                   Margin="5,8,10,2"/>
+
+                            <!-- Price -->
+                            <Label Grid.Row="2" Text="{Binding Price, StringFormat='${0:F2}'}"
+                                   FontSize="13" TextColor="Gray"
+                                   Margin="10,1,1,0"/>
+
+                            <!-- Add to cart button -->
+                            <Button Grid.Row="3" Text="+ Add to Cart"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:StoreViewModel}}, Path=AddToCartCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="Black" TextColor="White"
+                                    FontSize="15" CornerRadius="10"/>
+                        </Grid>
+
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

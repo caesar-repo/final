@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:final.ViewModels"
+             xmlns:models="clr-namespace:final.Models"
+             x:Class="final.CartPage"
+             x:DataType="viewmodel:CartViewModel"
+             Title="Checkout">
+
+
+    <Grid RowDefinitions="60,*" RowSpacing="0">
+
+        <!-- TOP BAR -->
+        <Grid ColumnDefinitions="Auto,*" BackgroundColor="Wheat" Padding="8,0">
+            <Button Text="←" BackgroundColor="Wheat" TextColor="Black" FontSize="22"
+                    Command="{Binding GoBackCommand}"/>
+            <Label Grid.Column="1" Text="Your Cart" VerticalOptions="Center"
+                   FontSize="22" FontAttributes="Bold" TextColor="Black"/>
+        </Grid>
+        
+        <!-- Page Layout/// Sitting on Row 1 and two major columns-->
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="0">
+
+            <!--Checkout Details... sitting on column 0..two rows.... details & checkout button -->
+            
+            <Grid Grid.Column="0" ColumnDefinitions="*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*"
+                    BackgroundColor="Black" Padding="16">
+                <Label Text="Order Summary" FontAttributes="Bold" FontSize="16"
+                    Margin="0,0,0,12"/>
+
+                <!-- Total -->
+                <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,4">
+
+                    <Label Text="Total" FontSize="14" TextColor="Gray"/>
+
+                    <Label Grid.Column="1" Text="{Binding Total, StringFormat='${0:F2}'}" FontAttributes="Bold" FontSize="14"/>
+                </Grid>
+
+                <!-- Divider -->
+                <BoxView Grid.Row="2" HeightRequest="1" Color="LightGray" Margin="0,12"/>
+
+                <!-- Customer details header -->
+                <Label Grid.Row="3" Text="Your Details" FontAttributes="Bold"
+                    FontSize="16" Margin="0,12"/>
+
+                <!-- Name -->
+                <Entry Grid.Row="4" Placeholder="Full Name"
+                        Text="{Binding Name}"
+                        Margin="0,0,0,8"/>
+
+                <!-- Email -->
+                <Entry Grid.Row="5" Placeholder="Email"
+                        Text="{Binding Email}"
+                        Keyboard="Email"
+                        Margin="0,0,0,8"/>
+
+                <!-- Address -->
+                <Entry Grid.Row="6" Placeholder="Shipping Address"
+                        Text="{Binding Address}"
+                        Margin="0,0,0,16"/>
+
+                <!-- Place order button -->
+                <Button Grid.Row="7" Text="Place Order"
+                            BackgroundColor="Black" TextColor="White"
+                            FontAttributes="Bold" FontSize="15"
+                            CornerRadius="10"
+                            VerticalOptions="End"
+                            Command="{Binding CheckoutCommand}"/>
+            </Grid>
+
+
+            <!-- CART ITEMS/// SITTING ON RIGHT COLUMN -->
+
+            <Grid Grid.Column="1" RowDefinitions="Auto,*" BackgroundColor="DarkGray" Padding="12">
+                <Label Text="Your Items" FontAttributes="Bold"
+                   FontSize="16" Margin="0,0,0,8"/>
+                
+                <!--Source of Items-->
+
+                <CollectionView Grid.Row="1" ItemsSource="{Binding Items}">
+
+                    <CollectionView.ItemTemplate>
+
+                        <!--Data Model of Items-->
+
+                        <DataTemplate x:DataType="models:CartItem">
+
+                            <Border StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,0,8">
+
+                                <!--Border Layout///Items.. 3 Columns -->
+
+                                <Grid ColumnDefinitions="65,*,45" ColumnSpacing="12">
+  
+
+                                    <Image Grid.Column="0" Source="{Binding Item.ImageURL}"
+                                       Aspect="AspectFill" HeightRequest="65" WidthRequest="65"/>
+
+                                    <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto" RowSpacing="3">
+                                        <Label Grid.Row="0" TextColor="Black"  Text="{Binding Item.Name}  "
+                                               
+                                           FontAttributes="Bold" FontSize="13"/>
+                                        <Label Grid.Row="1" Text="{Binding Item.Price, StringFormat='${0:F2}'}"
+                                           FontSize="12" TextColor="Black"/>
+                                        
+                                        <Label Grid.Row="2" Text="{Binding Quantity, StringFormat='Qty: {0}'}"
+                                           FontSize="12" TextColor="Black"/>
+                                    </Grid>
+
+                                    <Button Grid.Column="2" Text="✕"
+                                        BackgroundColor="Transparent" TextColor="Red" FontSize="18"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:CartViewModel}}, Path=ClearCartItemCommand}"
+                                        CommandParameter="{Binding .}"
+                                        VerticalOptions="Center"/>
+                                </Grid>
+                                
+                            </Border>
+                            
+                        </DataTemplate>
+                        
+                    </CollectionView.ItemTemplate>
+                    
+                </CollectionView>
+                
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
