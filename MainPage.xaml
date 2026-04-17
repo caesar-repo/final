@@ -13,6 +13,7 @@
         <Grid ColumnDefinitions="*,*,60" BackgroundColor="Gold" Padding="20,5,5,5" InputTransparent="False">
             <Label Text="Shop" VerticalOptions="Center"
                    FontSize="22" FontAttributes="Bold" TextColor="FloralWhite"/>
+
             <SearchBar  x:Name="SearchBar" Grid.Column="1" VerticalOptions="Center"
                         FontSize="18"  Placeholder="Search" SearchCommand="{Binding SearchCommand}" Text="{Binding Text}"/>
             
@@ -54,6 +55,7 @@
                             <Label Grid.Row="1" Text="{Binding Name}"
                                    FontAttributes="Italic" FontSize="20"
                                    Margin="5,8,10,2"/>
+                            
 
                             <!-- Price -->
                             <Label Grid.Row="2" Text="{Binding Price, StringFormat='${0:F2}'}"

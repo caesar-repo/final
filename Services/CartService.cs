@@ -7,7 +7,7 @@ using System.Text;
 
 namespace final.Services
 {
-    public class CartService : ICartService // interface 
+    public class CartService : ICartService // interface  /// crud operations perfromed on the client side
     {
         private StoreContext _storeContext; // storecontext as  a reference for casrt service
 
@@ -25,7 +25,7 @@ namespace final.Services
         public List<CartItem>GetCartItems()
         {
            
-            return _storeContext.CartItems.Include(x=> x.Item).ToList(); // return list
+            return _storeContext.CartItems.ToList(); // return list
         }
 
         public CartItem GetCartItemByID(int id)

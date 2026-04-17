@@ -7,8 +7,8 @@ namespace final.Services
 {
     public interface IClothingService
     {
-        List<ClothingItem> GetClothingItems(); //full list of clothing items (for display)
-        ClothingItem GetClothingByID(int id); // Each individual garment...Searching F(x)
+        Task<List<ClothingItem>> GetClothingItems(); //full list of clothing items (for display)
+
 
     }
 }

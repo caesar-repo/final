@@ -1,11 +1,12 @@
 ﻿
+using final.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace final.Models
 {
-    public class User
+    public class User //V3 + Stripe...
     {
         public int userId { get; set; }
 

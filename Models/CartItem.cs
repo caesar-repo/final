@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace final.Models
@@ -12,6 +13,8 @@ namespace final.Models
         public int Id { get; set; }
         public int ClothingItemId { get; set; }
         public int Quantity { get; set; }
+
+        [NotMapped]
         public ClothingItem? Item { get; set; }
 
     }

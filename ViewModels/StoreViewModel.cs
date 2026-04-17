@@ -14,8 +14,7 @@ namespace final.ViewModels
         internal IClothingService _clothingService; // make public?? // or back to internal??
 
         internal ICartService _cartService;
-
-
+        
         [ObservableProperty]
         string text;
 
@@ -25,7 +24,7 @@ namespace final.ViewModels
         public ObservableCollection<ClothingItem> Items { get; } = new ObservableCollection<ClothingItem>(); // collection of zaaa
 
 
-        public StoreViewModel(IClothingService clothingService, ICartService cartService)
+        public StoreViewModel(IClothingService clothingService, ICartService cartService) // registered both so badge updates properly.. mapping relationships
         {
             _clothingService = clothingService;
             _cartService = cartService;
@@ -35,16 +34,21 @@ namespace final.ViewModels
 
         public async void LoadItems() // Loads on page load!!
         {
-            var items = _clothingService.GetClothingItems();
-            Items.Clear();
+            var items = await _clothingService.GetClothingItems();
             foreach (var item in items)
             {
+                if (item.ImageURL.StartsWith("/")) // the image loading for the API controller
+                {
+                    item.ImageURL = $"http://localhost:5049{item.ImageURL}";
+                }
+
                 Items.Add(item);
             }
         }
-
+        
+        
         [RelayCommand]
-        async void AddToCart(ClothingItem item)
+        async Task AddToCart(ClothingItem item)
         {
             var cartitem = new CartItem
             {
@@ -79,21 +83,29 @@ namespace final.ViewModels
         }
 
         [RelayCommand]
-        public void Search()
+        public async Task Search() // Search bar mapping
         {
 
-            var items = _clothingService.GetClothingItems();
+            var items = await _clothingService.GetClothingItems();
 
-            if (!string.IsNullOrWhiteSpace(Text))
+            if (!string.IsNullOrWhiteSpace(Text)) // LINQ to perform search
             {
                 items = items.Where(i => i.Name.Contains(Text, StringComparison.OrdinalIgnoreCase)
-                                    || i.Description.Contains(Text, StringComparison.OrdinalIgnoreCase)).ToList();
+                                    || i.Description.Contains(Text, StringComparison.OrdinalIgnoreCase)).ToList();// try no lambda???
+
             }
+
+
 
             Items.Clear();
 
             foreach (var item in items)
             {
+                if (item.ImageURL.StartsWith("/")) //image loading for the API controller
+                {
+                    item.ImageURL = $"http://localhost:5049{item.ImageURL}";
+                }
+
                 Items.Add(item);
             }
 
